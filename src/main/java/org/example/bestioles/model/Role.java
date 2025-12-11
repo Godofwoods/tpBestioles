@@ -1,6 +1,7 @@
 package org.example.bestioles.model;
 
 import jakarta.persistence.*;
+import java.util.List;
 
 @Entity
 @Table(name = "role")
@@ -13,19 +14,15 @@ public class Role {
     @Column(nullable = false, length = 50)
     private String label;
 
-    public Integer getId() {
-        return id;
-    }
+    @ManyToMany(mappedBy = "roles")
+    private List<Person> persons;
 
-    public void setId(Integer id) {
-        this.id = id;
-    }
+    public Integer getId() { return id; }
+    public void setId(Integer id) { this.id = id; }
 
-    public String getLabel() {
-        return label;
-    }
+    public String getLabel() { return label; }
+    public void setLabel(String label) { this.label = label; }
 
-    public void setLabel(String label) {
-        this.label = label;
-    }
+    public List<Person> getPersons() { return persons; }
+    public void setPersons(List<Person> persons) { this.persons = persons; }
 }

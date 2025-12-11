@@ -1,6 +1,7 @@
 package org.example.bestioles.model;
 
 import jakarta.persistence.*;
+import java.util.List;
 
 @Entity
 @Table(name = "person")
@@ -27,60 +28,49 @@ public class Person {
     @Column(nullable = false)
     private Byte active;
 
-    public Integer getId() {
-        return id;
-    }
 
-    public void setId(Integer id) {
-        this.id = id;
-    }
+    @ManyToMany
+    @JoinTable(
+            name = "person_animals",
+            joinColumns = @JoinColumn(name = "person_id"),
+            inverseJoinColumns = @JoinColumn(name = "animals_id")
+    )
+    private List<Animal> animals;
 
-    public Integer getAge() {
-        return age;
-    }
 
-    public void setAge(Integer age) {
-        this.age = age;
-    }
+    @ManyToMany
+    @JoinTable(
+            name = "person_role",
+            joinColumns = @JoinColumn(name = "person_id"),
+            inverseJoinColumns = @JoinColumn(name = "role_id")
+    )
+    private List<Role> roles;
 
-    public String getFirstname() {
-        return firstname;
-    }
 
-    public void setFirstname(String firstname) {
-        this.firstname = firstname;
-    }
+    public Integer getId() { return id; }
+    public void setId(Integer id) { this.id = id; }
 
-    public String getLastname() {
-        return lastname;
-    }
+    public Integer getAge() { return age; }
+    public void setAge(Integer age) { this.age = age; }
 
-    public void setLastname(String lastname) {
-        this.lastname = lastname;
-    }
+    public String getFirstname() { return firstname; }
+    public void setFirstname(String firstname) { this.firstname = firstname; }
 
-    public String getLogin() {
-        return login;
-    }
+    public String getLastname() { return lastname; }
+    public void setLastname(String lastname) { this.lastname = lastname; }
 
-    public void setLogin(String login) {
-        this.login = login;
-    }
+    public String getLogin() { return login; }
+    public void setLogin(String login) { this.login = login; }
 
-    public String getMdp() {
-        return mdp;
-    }
+    public String getMdp() { return mdp; }
+    public void setMdp(String mdp) { this.mdp = mdp; }
 
-    public void setMdp(String mdp) {
-        this.mdp = mdp;
-    }
+    public Byte getActive() { return active; }
+    public void setActive(Byte active) { this.active = active; }
 
-    public Byte getActive() {
-        return active;
-    }
+    public List<Animal> getAnimals() { return animals; }
+    public void setAnimals(List<Animal> animals) { this.animals = animals; }
 
-    public void setActive(Byte active) {
-        this.active = active;
-    }
-
+    public List<Role> getRoles() { return roles; }
+    public void setRoles(List<Role> roles) { this.roles = roles; }
 }
