@@ -1,6 +1,7 @@
 package org.example.bestioles.model;
 
 import jakarta.persistence.*;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -15,7 +16,8 @@ public class Role {
     private String label;
 
     @ManyToMany(mappedBy = "roles")
-    private List<Person> persons;
+    private List<Person> persons = new ArrayList<>();
+
 
     public Integer getId() { return id; }
     public void setId(Integer id) { this.id = id; }

@@ -1,6 +1,7 @@
 package org.example.bestioles.model;
 
 import jakarta.persistence.*;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -24,9 +25,11 @@ public class Animal {
     @JoinColumn(name = "species_id", nullable = false)
     private Species species;
 
+    // === INVERSÉ MANY-TO-MANY (personnes possédant l’animal) ===
     @ManyToMany(mappedBy = "animals")
-    private List<Person> owners;
+    private List<Person> owners = new ArrayList<>();
 
+    // === GETTERS & SETTERS ===
 
     public Integer getId() { return id; }
     public void setId(Integer id) { this.id = id; }

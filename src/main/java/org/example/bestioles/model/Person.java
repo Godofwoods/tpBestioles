@@ -1,6 +1,7 @@
 package org.example.bestioles.model;
 
 import jakarta.persistence.*;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -28,15 +29,13 @@ public class Person {
     @Column(nullable = false)
     private Byte active;
 
-
     @ManyToMany
     @JoinTable(
             name = "person_animals",
             joinColumns = @JoinColumn(name = "person_id"),
             inverseJoinColumns = @JoinColumn(name = "animals_id")
     )
-    private List<Animal> animals;
-
+    private List<Animal> animals = new ArrayList<>();
 
     @ManyToMany
     @JoinTable(
@@ -44,7 +43,7 @@ public class Person {
             joinColumns = @JoinColumn(name = "person_id"),
             inverseJoinColumns = @JoinColumn(name = "role_id")
     )
-    private List<Role> roles;
+    private List<Role> roles = new ArrayList<>();
 
 
     public Integer getId() { return id; }
